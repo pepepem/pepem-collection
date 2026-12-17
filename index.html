@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>キャラクターセレクト</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="selectScreen">
+  <h1 class="title">キャラクターを選択</h1>
+  <div class="stage" id="stage">
+    <button class="arrow prev" id="prev" aria-label="前へ">‹</button>
+    <button class="arrow next" id="next" aria-label="次へ">›</button>
+    <p id="empty" hidden>キャラクターが登録されていません</p>
+  </div>
+  <div class="info" aria-live="polite">
+    <p id="currentTitle"></p>
+    <h2 id="currentName"></h2>
+    <p id="position"></p>
+    <div class="chart" id="chart"></div>
+  </div>
+  <button class="btn decide" id="decide">決定</button>
+</main>
+
+<section id="detailScreen" hidden>
+  <button class="btn" id="back">戻る</button>
+  <div class="detail">
+    <div class="left">
+      <div class="heading"><p id="detailTitle"></p><h1 id="detailName"></h1></div>
+      <div class="portrait" id="detailImage"></div>
+    </div>
+    <div class="right">
+      <div class="chart" id="detailRadar"></div>
+      <p class="box" id="detailDesc"></p>
+    </div>
+  </div>
+</section>
+
+<script src="data.js"></script>
+<script src="store.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

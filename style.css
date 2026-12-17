@@ -1,0 +1,86 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--accent:#63b8df}
+body{margin:0;min-height:100vh;color:#eef5fb;font-family:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;
+  background:radial-gradient(ellipse at 50% 45%,color-mix(in srgb,var(--accent) 22%,#080b10),#080b10 70%);overflow-x:hidden}
+main,section{padding:20px 0 32px;text-align:center}
+.title{font-size:14px;font-weight:600;color:#8c9bad;letter-spacing:.2em;margin:0}
+.stage{position:relative;height:min(64vh,540px);min-height:340px;overflow:hidden;touch-action:pan-y;user-select:none;cursor:grab}
+/* 円形の足場 */
+.stage::before{content:"";position:absolute;left:8%;right:8%;top:56%;height:34%;border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);border-radius:50%;box-shadow:0 0 30px color-mix(in srgb,var(--accent) 25%,transparent) inset}
+.card{position:absolute;left:50%;top:54%;width:min(54vw,290px);height:min(72vw,390px);max-height:82%}
+.portrait{position:relative;width:100%;height:100%;display:grid;place-items:center;overflow:hidden;border:2px solid color-mix(in srgb,var(--c) 55%,#10202e);border-radius:8px;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--c) 40%,#10202e),#0b131c);font-size:clamp(64px,20vw,110px)}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.card.active .portrait{border:3px solid var(--c);box-shadow:0 0 38px color-mix(in srgb,var(--c) 55%,transparent)}
+.card span.name{position:absolute;bottom:12px;left:0;right:0;font-size:13px;font-weight:700;letter-spacing:.15em;text-shadow:0 1px 4px #000}
+button{font:inherit;color:inherit;cursor:pointer;background:#152433;border:1px solid #42647c}
+button:hover{border-color:var(--accent)}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.arrow{position:absolute;top:50%;translate:0 -50%;z-index:300;width:44px;height:64px;font-size:30px}
+.prev{left:8px}.next{right:8px}
+#empty{padding-top:120px}
+.info h2{margin:8px 0 0;font-size:24px;letter-spacing:.2em;min-height:1.4em}
+.info p{margin:4px 0 16px;color:#8c9bad;font-size:12px}
+.btn{padding:13px 44px;letter-spacing:.2em;border-radius:4px}
+.btn:disabled{opacity:.4;cursor:default}
+.detail{max-width:520px;margin:24px auto;padding:0 20px}
+.detail .portrait{height:min(56vh,440px)}
+.detail p{color:#a4b2c1;line-height:1.8}
+.title,.info,.chart,.decide,.edit,.arrow,.stage::before,.card{transition:opacity .45s}
+.leaving :is(.title,.info,.chart,.decide,.edit,.arrow,.card),.leaving .stage::before{opacity:0!important}
+.leaving .card.active{visibility:hidden;transition:none}
+#detailScreen{position:fixed;inset:0;z-index:400;overflow:auto}
+.detail{max-width:none;margin:12px 0}
+.detail .portrait{margin:0 auto;transform-origin:0 0}
+#back,.detail h1,.detail p{opacity:0;transition:opacity .3s}
+.open #back,.open .detail h1,.open .detail p{opacity:1;transition:opacity .5s .5s}
+.detail p{max-width:520px;margin:0 auto;white-space:pre-wrap}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* 編集ページ */
+.editor{max-width:640px;margin:0 auto;padding:20px 14px 60px}
+.editor a{color:var(--accent)}
+.row{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:14px 0;border-top:1px solid #252b36;text-align:left}
+.row .portrait{height:150px;font-size:48px;cursor:pointer}
+.fields{display:grid;gap:8px;min-width:0}
+input,textarea{font:inherit;font-size:16px;color:inherit;background:#0e1823;border:1px solid #42647c;border-radius:4px;padding:8px;width:100%}
+input[type=color]{width:56px;height:40px;padding:2px}
+.line{display:flex;gap:8px;flex-wrap:wrap}
+.line button{padding:7px 12px;border-radius:4px}
+.line .emo{width:70px}
+#status{min-height:1.5em;color:#8c9bad;font-size:13px}
+main{position:relative}
+.stage{height:min(50vh,480px);min-height:300px}
+.edit{position:absolute;top:12px;right:12px;z-index:310;display:grid;place-items:center;width:40px;height:40px;color:#eef5fb;opacity:.4;transition:opacity .3s}
+.edit:hover,.edit:focus-visible{opacity:1}
+#currentTitle{margin:6px 0 0;min-height:1.4em}
+.info h2{margin-top:2px}
+.chart{max-width:320px;margin:0 auto}
+.chart svg{display:block;width:100%}
+.detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;max-width:1100px;margin:8px auto;padding:0 20px}
+.heading{text-align:left}
+.detail .heading h1{margin:0 0 12px;font-size:clamp(28px,5vw,52px);overflow-wrap:anywhere}
+.detail .heading p{margin:0;min-height:1.6em;color:var(--accent)}
+.detail .portrait{z-index:2}
+.right{display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.right .chart{width:100%;max-width:420px}
+.detail .box{margin:0;max-width:none;min-height:180px;padding:18px;text-align:left;border:1px solid #42647c;border-radius:8px;background:#0e1823cc}
+.right .chart{opacity:0}.open .right .chart{opacity:1;transition:opacity .5s .5s}
+@media(max-width:700px){.detail{grid-template-columns:minmax(0,1fr)}}
+.stats{display:grid;gap:4px;font-size:13px}
+.stats label{display:grid;grid-template-columns:90px 1fr 2em;gap:8px;align-items:center}
+.stats input{padding:0;border:0;background:none}
+#axes input{width:130px}
+body{background:radial-gradient(ellipse at 50% 45%,color-mix(in srgb,var(--accent) var(--tint,22%),transparent),transparent 70%),var(--bgimg,none) center/cover fixed,var(--bg,#080b10)}
+span.art{display:block}
+.card.active .art,#detailImage .art{animation:float 3.2s ease-in-out infinite}
+@keyframes float{50%{translate:0 -10px}}
+@media(prefers-reduced-motion:reduce){.art{animation:none!important}}
+.bar{display:grid;grid-template-columns:7em 1fr 2em;gap:8px;align-items:center;font-size:12px;padding:3px 16px;text-align:left}
+.bar i{height:8px;background:#ffffff1f;border-radius:4px;overflow:hidden}
+.bar b{display:block;height:100%}
+.bar em{font-style:normal;text-align:right}
+#chart{margin-bottom:16px}
+.stats .stat{display:grid;grid-template-columns:8em minmax(0,1fr) 1.5em 36px;gap:6px;align-items:center}
+.stats .stat input[type=text],.stats .stat input:not([type]){padding:6px;border:1px solid #42647c;background:#0e1823}
+@media(max-width:500px){.row{grid-template-columns:minmax(0,1fr)}}
