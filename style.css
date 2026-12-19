@@ -84,3 +84,24 @@ span.art{display:block}
 .stats .stat{display:grid;grid-template-columns:8em minmax(0,1fr) 1.5em 36px;gap:6px;align-items:center}
 .stats .stat input[type=text],.stats .stat input:not([type]){padding:6px;border:1px solid #42647c;background:#0e1823}
 @media(max-width:500px){.row{grid-template-columns:minmax(0,1fr)}}
+.song{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 18px;overflow:hidden;color:inherit;text-decoration:none;
+  border:2px solid var(--accent);border-radius:14px;background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 16%,#0b131c),#0b131c);
+  box-shadow:0 0 20px color-mix(in srgb,var(--accent) 55%,transparent),inset 0 0 14px color-mix(in srgb,var(--accent) 25%,transparent);opacity:0}
+.open .song{opacity:1;transition:opacity .5s .5s}
+.song:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.song .note,.song .ext{position:relative;z-index:1;color:#fff}
+.song .text{position:relative;z-index:1;display:grid;gap:2px;min-width:0;text-align:left}
+.song small{color:var(--accent);font-size:13px}
+.song strong{font-size:20px;overflow-wrap:anywhere}
+.song em{font-style:normal;font-size:12px;color:#a4b2c1}
+.song em:empty{display:none}
+.eq{position:absolute;right:56px;bottom:0;height:75%;display:flex;align-items:flex-end;gap:5px;opacity:.35;pointer-events:none}
+.eq i{width:9px;height:100%;background:var(--accent);border-radius:2px 2px 0 0;transform-origin:bottom;animation:eq .9s ease-in-out infinite alternate}
+.eq i:nth-child(2){animation-duration:.6s;animation-delay:-.3s}.eq i:nth-child(3){animation-duration:1.1s;animation-delay:-.7s}
+.eq i:nth-child(4){animation-duration:.75s;animation-delay:-.2s}.eq i:nth-child(5){animation-duration:1s;animation-delay:-.5s}
+.eq i:nth-child(6){animation-duration:.65s;animation-delay:-.4s}.eq i:nth-child(7){animation-duration:.85s;animation-delay:-.1s}
+@keyframes eq{from{transform:scaleY(.15)}to{transform:scaleY(1)}}
+@media(prefers-reduced-motion:reduce){.eq i{animation:none;transform:scaleY(.5)}}
+.song-edit{display:grid;gap:6px}
+.song-edit>span{font-size:13px;color:#8c9bad}
+.err{margin:0;font-size:13px;color:#ff8a80}.err:empty{display:none}

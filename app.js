@@ -96,6 +96,13 @@ async function decide() {
   $("detailTitle").textContent = c.title || "";
   $("detailRadar").innerHTML = radar(c);
   $("detailDesc").textContent = c.desc || "";
+  const songUrl = c.song && nanaUrl(c.song.url), songBox = $("detailSong");
+  songBox.hidden = !songUrl;
+  if (songUrl) {
+    songBox.href = songUrl;
+    $("songTitle").textContent = c.song.title || "テーマソング";
+    $("songArtist").textContent = c.song.artist || "";
+  }
   detail.hidden = false;
   detail.scrollTop = 0;
   // 選んだカードと同じ縦横比で大きくする

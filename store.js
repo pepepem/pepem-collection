@@ -16,6 +16,15 @@ const get = key => db("readonly", s => s.get(key));
 const put = (key, value) => db("readwrite", s => s.put(value, key));
 const defaultSettings = { bg: "#080b10", tint: 22, bgImage: "" };
 
+// nanaのURLだけ許可（それ以外は空文字）
+function nanaUrl(v) {
+  try {
+    const u = new URL(String(v).trim());
+    const ok = u.protocol === "https:" && !u.username && !u.password && ["nana-music.com", "www.nana-music.com"].includes(u.hostname);
+    return ok ? u.href : "";
+  } catch { return ""; }
+}
+
 // 形式をそろえる（旧データ・読み込んだJSONの両方に使う）
 function clean(data, labels = defaultLabels) {
   if (!Array.isArray(data?.characters)) throw new Error("形式が違います");
@@ -23,8 +32,9 @@ function clean(data, labels = defaultLabels) {
   const color = (v, d) => /^#[0-9a-f]{6}$/i.test(v) ? v : d;
   const value = v => Math.min(10, Math.max(0, Number(v) || 0));
   const s = data.settings || {};
+  const songOf = o => { const url = nanaUrl(o?.url); return url ? { url, title: text(o.title).slice(0, 80), artist: text(o.artist).slice(0, 60) } : null; };
   return {
-    characters: data.characters.map(c => ({
+    characters: data.characters.map(c => ({ ...(songOf(c.song) && { song: songOf(c.song) }),
       id: text(c.id), name: text(c.name), title: text(c.title), desc: text(c.desc),
       emoji: text(c.emoji), image: text(c.image), color: color(c.color, "#63b8df"),
       stats: (Array.isArray(c.stats?.[0]) ? c.stats : labels.map((l, i) => [l, c.stats?.[i] ?? 5]))
